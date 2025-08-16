@@ -1,0 +1,16 @@
+import { ethers, getNamedAccounts } from "hardhat";
+import { FundMe } from "../typechain-types";
+
+async function main() {
+  const { deployer } = await getNamedAccounts();
+  const fundMe = (await ethers.getContract("FundMe", deployer)) as FundMe;
+  console.log("Withdrawing...");
+  const transactionResponse = await fundMe.withdraw();
+  await transactionResponse.wait(1);
+  console.log(`Withdrawn! Tx hash: ${transactionResponse.hash}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
